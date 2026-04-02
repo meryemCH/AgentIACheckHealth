@@ -1,0 +1,84 @@
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:11:49 ===
+  HIVE    : OK  | uptime: 99.8%
+  HBASE   : KO  | uptime: 87.3% | erreur: HMaster unreachable — ZooKeeper session expirée
+  YARN    : OK  | uptime: 99.5%
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+  IMPALA  : OK  | uptime: 98.1%
+STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:11:49 ===
+  HIVE    : OK  | uptime: 99.8%
+  HBASE   : KO  | uptime: 87.3% | erreur: HMaster unreachable — ZooKeeper session expirée
+  YARN    : OK  | uptime: 99.5%
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+  IMPALA  : OK  | uptime: 98.1%
+STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:11:49 ===
+  HIVE    : OK  | uptime: 99.8%
+STATUT GLOBAL : TOUT OK
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:11:53 ===
+  HIVE    : OK  | uptime: 99.8%
+  HBASE   : KO  | uptime: 87.3% | erreur: HMaster unreachable — ZooKeeper session expirée
+  YARN    : OK  | uptime: 99.5%
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+  IMPALA  : OK  | uptime: 98.1%
+STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:11:58 ===
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+STATUT GLOBAL : 1 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:12:12 ===
+  HIVE    : OK  | uptime: 99.8%
+STATUT GLOBAL : TOUT OK
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:12:17 ===
+  HIVE    : OK  | uptime: 99.8%
+  HBASE   : KO  | uptime: 87.3% | erreur: HMaster unreachable — ZooKeeper session expirée
+  YARN    : OK  | uptime: 99.5%
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+  IMPALA  : OK  | uptime: 98.1%
+STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:12:22 ===
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+STATUT GLOBAL : 1 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:32:49 ===
+  HIVE    : OK  | uptime: 99.8%
+STATUT GLOBAL : TOUT OK
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:32:53 ===
+  HIVE    : OK  | uptime: 99.8%
+  HBASE   : KO  | uptime: 87.3% | erreur: HMaster unreachable — ZooKeeper session expirée
+  YARN    : OK  | uptime: 99.5%
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+  IMPALA  : OK  | uptime: 98.1%
+STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 01/04/2026 14:32:58 ===
+  RANGER  : KO  | uptime: 91.2% | erreur: RangerAdmin HTTP 503 — service indisponible
+STATUT GLOBAL : 1 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+
+=== RAPPORT DE SUPERVISION — 02/04/2026 11:43:07 ===
+  HBASE   : KO  | uptime: 0.0% | erreur: HMaster unreachable — ZooKeeper session expirée
+  HIVE    : OK  | uptime: 100.0%
+  IMPALA  : OK  | uptime: 100.0%
+  RANGER  : KO  | uptime: 0.0% | erreur: RangerAdmin HTTP 503 — service indisponible
+  YARN    : OK  | uptime: 100.0%
+STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+

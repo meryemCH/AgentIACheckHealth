@@ -1,0 +1,12 @@
+LISTE DES INTENTS — AGENT DE SUPERVISION IT
+============================================
+
+| Intent                 | Description                                              | Outil associé        | Exemple de requête                                        |
+|------------------------|----------------------------------------------------------|----------------------|-----------------------------------------------------------|
+| check_service_health   | Vérifier l'état d'un ou plusieurs services               | health_check_tool    | "Quel est l'état de HIVE ?" / "Vérifie tous les services" |
+| report_incident        | Signaler et enregistrer un incident détecté              | alert_tool           | "YARN est KO depuis 10 min, envoie une alerte"            |
+| get_service_logs       | Récupérer les logs d'un service pour diagnostic          | log_fetcher_tool     | "Montre-moi les logs IMPALA des 30 dernières minutes"     |
+| get_supervision_report | Générer le rapport global de supervision                 | report_tool          | "Donne-moi le rapport complet de tous les services"       |
+| unknown                | Requête hors périmètre ou incompréhensible               | aucun                | "Redémarre HBASE" / "Qui a modifié la config ?"           |
+
+SERVICES SUPERVISÉS : HIVE, HBASE, YARN, RANGER, IMPALA
