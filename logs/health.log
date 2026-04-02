@@ -82,3 +82,17 @@ STATUT GLOBAL : 1 INCIDENT(S) DÉTECTÉ(S)
 STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
 ==================================================
 
+=== RAPPORT DE SUPERVISION — 02/04/2026 14:58:39 ===
+  HIVE    : OK  | uptime: 100.0%
+STATUT GLOBAL : TOUT OK
+==================================================
+
+=== RAPPORT DE SUPERVISION — 02/04/2026 14:59:13 ===
+  HBASE   : KO  | uptime: 0.0% | erreur: HMaster unreachable — ZooKeeper session expirée
+  HIVE    : OK  | uptime: 100.0%
+  IMPALA  : OK  | uptime: 100.0%
+  RANGER  : KO  | uptime: 0.0% | erreur: RangerAdmin HTTP 503 — service indisponible
+  YARN    : OK  | uptime: 100.0%
+STATUT GLOBAL : 2 INCIDENT(S) DÉTECTÉ(S)
+==================================================
+

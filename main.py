@@ -1,5 +1,6 @@
 import json
 import logging
+import time
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -7,6 +8,7 @@ load_dotenv()
 from tools.config import SYSTEM_PROMPT
 from tools.check_health import check_health
 from tools.query_db import query_db
+from monitoring import record_request
 
 # Configuration des logs
 logging.basicConfig(
@@ -103,52 +105,86 @@ def run_agent(user_message: str, messages: list) -> str:
 
     max_iterations = 3
     iteration = 0
+    start_time = time.time()
+    total_prompt_tokens     = 0
+    total_completion_tokens = 0
 
-    while iteration < max_iterations:
-        response = client.chat.completions.create(
-            model="gpt-4o",
-            tools=TOOLS,
-            messages=messages,
+    try:
+        while iteration < max_iterations:
+            response = client.chat.completions.create(
+                model="gpt-4o",
+                tools=TOOLS,
+                messages=messages,
+            )
+
+            # Cumul des tokens
+            if response.usage:
+                total_prompt_tokens     += response.usage.prompt_tokens
+                total_completion_tokens += response.usage.completion_tokens
+
+            iteration += 1
+            choice = response.choices[0]
+            logger.info(f"Itération {iteration}/{max_iterations} — Finish reason : {choice.finish_reason}")
+
+            # Réponse finale
+            if choice.finish_reason == "stop":
+                final = choice.message.content
+                logger.info(f"Réponse finale : {final}")
+                messages.append({"role": "assistant", "content": final})
+                print("\n" + "="*50)
+                print(final)
+                print("="*50)
+                record_request(
+                    question=user_message,
+                    duration=time.time() - start_time,
+                    prompt_tokens=total_prompt_tokens,
+                    completion_tokens=total_completion_tokens,
+                )
+                return final
+
+            # Appel d'outils
+            if choice.finish_reason == "tool_calls":
+                messages.append(choice.message)
+
+                for tool_call in choice.message.tool_calls:
+                    tool_name  = tool_call.function.name
+                    tool_input = json.loads(tool_call.function.arguments)
+                    logger.info(f"Outil appelé : {tool_name} | Paramètres : {tool_input}")
+
+                    fn = TOOL_FUNCTIONS.get(tool_name)
+                    result = fn(**tool_input) if fn else {"error": f"Outil '{tool_name}' introuvable."}
+                    logger.info(f"Résultat de l'outil {tool_name} : {result}")
+
+                    if tool_name == "check_health" and "error" not in result:
+                        display_health_table(result)
+
+                    messages.append({
+                        "role":         "tool",
+                        "tool_call_id": tool_call.id,
+                        "content":      json.dumps(result, ensure_ascii=False),
+                    })
+
+        msg = "Erreur : nombre maximum d'itérations atteint sans réponse finale."
+        logger.warning(msg)
+        record_request(
+            question=user_message,
+            duration=time.time() - start_time,
+            prompt_tokens=total_prompt_tokens,
+            completion_tokens=total_completion_tokens,
+            error=msg,
         )
+        return msg
 
-        iteration += 1
-        choice = response.choices[0]
-        logger.info(f"Itération {iteration}/{max_iterations} — Finish reason : {choice.finish_reason}")
-
-        # Réponse finale
-        if choice.finish_reason == "stop":
-            final = choice.message.content
-            logger.info(f"Réponse finale : {final}")
-            messages.append({"role": "assistant", "content": final})
-            print("\n" + "="*50)
-            print(final)
-            print("="*50)
-            return final
-
-        # Appel d'outils
-        if choice.finish_reason == "tool_calls":
-            messages.append(choice.message)
-
-            for tool_call in choice.message.tool_calls:
-                tool_name  = tool_call.function.name
-                tool_input = json.loads(tool_call.function.arguments)
-                logger.info(f"Outil appelé : {tool_name} | Paramètres : {tool_input}")
-
-                fn = TOOL_FUNCTIONS.get(tool_name)
-                result = fn(**tool_input) if fn else {"error": f"Outil '{tool_name}' introuvable."}
-                logger.info(f"Résultat de l'outil {tool_name} : {result}")
-
-                if tool_name == "check_health" and "error" not in result:
-                    display_health_table(result)
-
-                messages.append({
-                    "role":         "tool",
-                    "tool_call_id": tool_call.id,
-                    "content":      json.dumps(result, ensure_ascii=False),
-                })
-
-    logger.warning("Nombre maximum d'itérations atteint sans réponse finale.")
-    return "Erreur : nombre maximum d'itérations atteint sans réponse finale."
+    except Exception as exc:
+        err_msg = str(exc)
+        record_request(
+            question=user_message,
+            duration=time.time() - start_time,
+            prompt_tokens=total_prompt_tokens,
+            completion_tokens=total_completion_tokens,
+            error=err_msg,
+        )
+        raise
 
 
 if __name__ == "__main__":
